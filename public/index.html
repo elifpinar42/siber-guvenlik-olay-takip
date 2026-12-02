@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Siber Güvenlik Olay Takip Sistemi</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="ust">
+    <div class="logo">🛡️ <span>SOC</span> Olay Kayıt ve Takip Sistemi</div>
+    <button id="yeniBtn" class="btn birincil">+ Yeni Olay</button>
+  </header>
+
+  <main>
+    <section class="kartlar">
+      <div class="kart"><span>Toplam Olay</span><strong id="sToplam">0</strong></div>
+      <div class="kart kritik"><span>Kritik</span><strong id="sKritik">0</strong></div>
+      <div class="kart uyari"><span>Çözülmemiş</span><strong id="sAcik">0</strong></div>
+      <div class="kart iyi"><span>Çözüldü</span><strong id="sCozuldu">0</strong></div>
+    </section>
+
+    <section class="filtre">
+      <input id="arama" type="search" placeholder="Ara: no, başlık veya cihaz" />
+      <select id="fRisk"><option value="">Tüm riskler</option></select>
+      <select id="fDurum"><option value="">Tüm durumlar</option></select>
+      <select id="fTur"><option value="">Tüm türler</option></select>
+    </section>
+
+    <section class="tablo-kap">
+      <table>
+        <thead>
+          <tr>
+            <th>Olay No</th><th>Başlık</th><th>Tür</th><th>Risk</th>
+            <th>Cihaz</th><th>Tarih</th><th>Durum</th><th>İşlemler</th>
+          </tr>
+        </thead>
+        <tbody id="govde"></tbody>
+      </table>
+      <p id="bos" class="bos" hidden>Kayıtlı olay bulunamadı.</p>
+    </section>
+  </main>
+
+  <!-- Ekle / Düzenle -->
+  <dialog id="formDlg">
+    <form id="form" method="dialog">
+      <h2 id="formBaslik">Yeni Olay</h2>
+      <label>Olay başlığı *<input id="baslik" maxlength="120" required /></label>
+      <div class="iki">
+        <label>Olay türü *<select id="tur" required></select></label>
+        <label>Risk seviyesi *<select id="risk" required></select></label>
+      </div>
+      <div class="iki">
+        <label>Etkilenen cihaz *<input id="cihaz" required /></label>
+        <label>Olay tarihi *<input id="tarih" type="date" required /></label>
+      </div>
+      <label>Durum<select id="durum"></select></label>
+      <label>Açıklama<textarea id="aciklama" rows="4" maxlength="2000"></textarea></label>
+      <p id="formHata" class="hata" role="alert"></p>
+      <div class="dugmeler">
+        <button type="button" id="iptalBtn" class="btn">İptal</button>
+        <button type="submit" id="kaydetBtn" class="btn birincil">Kaydet</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Görüntüle -->
+  <dialog id="detayDlg">
+    <div id="detay"></div>
+    <div class="dugmeler"><button type="button" id="detayKapat" class="btn">Kapat</button></div>
+  </dialog>
+
+  <!-- Silme onayı -->
+  <dialog id="silDlg">
+    <h2>Kaydı sil</h2>
+    <p id="silMetin"></p>
+    <div class="dugmeler">
+      <button type="button" id="silIptal" class="btn">Vazgeç</button>
+      <button type="button" id="silOnay" class="btn tehlike">Sil</button>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
